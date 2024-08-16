@@ -19,7 +19,9 @@ Zudem befindet sich auf der oberten Eben im Projekte (nicht in src) der Ordner `
 
 ## Aufbau der Pakete
 In der Regel bestehen die Pakete aus folgenden Bestandteilen:
-* `dto`: Dieser Ordner enthält für das Feature notwendige DTO-Objekte. Mittels 
+* `dto`: Dieser Ordner enthält für das Feature notwendige DTO-Objekte. Mittels [Barrel Export](https://basarat.gitbook.io/typescript/main-1/barrel) wird über die `index.ts` ein zentraler Export angeboten. Die DTOs bieten:
+  - Eine expliziete und von Prisma unabhängige Definition der Import-/Export-Schnittstellen, was auch bei Datenbankänderungen potentiell eine Beibehaltung der Schnittstellen ermöglicht.
+  - Swagger/OpenAI-Unterstützung (siehe "Swagger CLI Plugin" weiter unten). 
 
 # Frameworks
 * [NestJS](https://docs.nestjs.com/) basierend auf `Express` als REST-Framework.
