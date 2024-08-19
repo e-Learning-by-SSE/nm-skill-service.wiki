@@ -5,7 +5,7 @@ Folgende Umgebung wird zum Entwickeln vorausgesetzt:
 * Entwicklungsumgebung: [VS Code](https://code.visualstudio.com/)
 * [Node.JS](https://nodejs.org/en) min. in Version 16.x
 * [Prisma](https://www.prisma.io/) wird als ORM genutzt und sollte global installiert werden, damit dessen Befehle direkt über `npx prisma ...` aufgerufen werden können: `npm install -g prisma`
-* [Docker](https://www.docker.com/): Zum Ausführen einer Test-Datenbank während der Entwicklung und zum Bau des ausgelieferten Docker Images. Bitte beachten: An einige Stellen wird der Befehle `docker compose ...` verwendet. Bei älteren Installiationen wird dieser noch wie folgt geschrieben (es handelt sich aber um dieselbe Funktionalität): `docker-compose ...`.
+* [Docker](https://www.docker.com/): Zum Ausführen einer Test-Datenbank während der Entwicklung und zum Bau des ausgelieferten Docker Images. Bitte beachten: An einige Stellen wird der Befehle `docker compose ...` verwendet. Bei älteren Installationen wird dieser noch wie folgt geschrieben (es handelt sich aber um dieselbe Funktionalität): `docker-compose ...`.
 
 ## Initialisierung
 Nachdem das Projekt geklont und VS Code geöffnet wurde, sollten folgende Schritte durchgeführt werden:
@@ -22,6 +22,13 @@ Nachdem das Projekt geklont und VS Code geöffnet wurde, sollten folgende Schrit
 4. Ausführen der Anwendung: `npm run start:dev`
 5. Ausführung der Tests (löscht die lokale Datenbank): `npm run test` oder `npm run test:cov` um auch einen Coverage-Report zu erzeugen.
 Dazu bietet die Seite [[Architektur|Architektur]] einen Überblick über den Aufbau und die verwendeten Frameworks.
+
+## Migration
+Wenn sich das Datenbank-Schema ändert muss eine Migration erzeugt werden, damit bei den bereits ausgespielten Releases die Datenbank automatisiert angepasst wird. Empfehlenswert ist **nicht** bei jeder Schemata-Änderung direkt auch eine neue Migration zu erzeugen. Stattdessen sollte die Migration erst zum Release erzeugt werden, so spart man sich unnötige Zwischenschritte, die jeweils potentielle Fehlerquellen bergen. Die wichtigsten Befehle dazu sind:
+* `npx prisma migrate dev --name <name>` Ist der Standardbefehl zum Erzeugen einer neuen Migration mit einem sprechenden Namen. Dabei wird jeweils ein Timestamp vorangestellt, so dass die Migrationen automatisch in der richtigen Reihenfolge sortiert und angewendet werden. Auch wenn dies der Standardbefehl ist, **raten wir von der Verwendung ab**, da dieser Befehl die Migration erzeugt und direkt ausführt und somit keine Gelegenehit für manuelle Modifikationen lässt.
+* `npx prisma migrate dev --name <name> --create-only` erzeugt nur eine [Migration ohne diese lokal einzuspielen](https://www.prisma.io/docs/orm/prisma-migrate/workflows/development-and-production#customizing-migrations). Nun hat man Gelegenheit diese zu reviewen und ggf. anzupassen. Insbesondere bei Umbenennungen sollte man Vorsicht walten lassen, da Spalten/Tabellen mit dem alten Namen gelöscht und mit dem neuen Namen wieder angelegt werden (lässt sich vermutlich basierend auf der Schemata-Spezifikation nicht besser automatisiert bestimmen. Hier sollte man bei einem Review die entsprechenden `DROP` und `CEATE` Statements durch Umbenennungen ersetzen.
+* `npx prisma migrate deploy` [wendet die Migrationen an](https://www.prisma.io/docs/orm/prisma-migrate/workflows/development-and-production#production-and-testing-environments). Dieses kann sowohl dafür verwendet werden um eine Migration lokal zu testen (siehe vorheriger Spiegelstrich) als auch die Migrationen im Produktivsystem einzuspielen. Im Hintergrund wird eine [`Shadow Database`](https://www.prisma.io/docs/orm/prisma-migrate/understanding-prisma-migrate/shadow-database) angelegt, welche protokolliert welche Migrationen bereits eingespielt wurden. So werden weder Migrationen übersprungen, noch doppelt angewendet. Bei fehlerhaften Migrationen muss die Datenbank aber unter Umständen editiert werden.
+* `prisma migrate resolve --applied "<name>"` kann genutzt werden um manuell eine bereits [vorhandene Migration als eingespielt zu markieren](https://www.prisma.io/docs/orm/prisma-migrate/workflows/patching-and-hotfixing).
 
 # Erzeugen eines Releases
 1. Version in der `package.json` anpassen.
