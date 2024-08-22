@@ -32,6 +32,7 @@ Wenn sich das Datenbank-Schema ändert muss eine Migration erzeugt werden, damit
 
 # Erzeugen eines Releases
 1. Version in der `package.json` anpassen.
+2. Wir haben die Revision des Releases immer mit einem Tag (Versionsnummer des Releases + Changelog im Kommentar) versehen, um so die Reproduzierbarkeit der Releases zu gewährleisten. Zudem haben wir die Releases (Tag, Changelog und Docker Image) auf der [Release-Seite](https://github.com/e-Learning-by-SSE/nm-skill-service/releases) verlinkt, so wird eine Übersichtsseite zu den verschiedenen Releases geboten.
 2. Ggf. Tests (Kompilierung für Typ-Fehler, Unit-Tests, ...) durchführen
 3. Mit Hilfe `Dockerfile` das Docker Image erstellen: `docker build -t e-learning-by-sse/nm-skill-service:<version>`
 
