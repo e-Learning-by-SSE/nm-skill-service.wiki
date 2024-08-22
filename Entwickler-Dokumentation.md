@@ -8,7 +8,7 @@ Folgende Umgebung wird zum Entwickeln vorausgesetzt:
 * [Docker](https://www.docker.com/): Zum Ausführen einer Test-Datenbank während der Entwicklung und zum Bau des ausgelieferten Docker Images. Bitte beachten: An einige Stellen wird der Befehle `docker compose ...` verwendet. Bei älteren Installationen wird dieser noch wie folgt geschrieben (es handelt sich aber um dieselbe Funktionalität): `docker-compose ...`.
 
 ## Initialisierung
-Nachdem das Projekt geklont und VS Code geöffnet wurde, sollten folgende Schritte durchgeführt werden:
+Derzeit muss das Projekt "rekursive" geclont werden, um die [[Skill‐Lib|Skill‐Lib]] wleche als Submodule in einem separaten Repository verwaltet wird, ebenfalls mit auszuchecken. Nachdem das Projekt geklont und VS Code geöffnet wurde, sollten dann die folgendne Schritte durchgeführt werden:
 1. Im Projekt sind Empfehlungen für genutzte VS Code Erweiterungen hinterlegt. Bei der erstmaligen Ausführung schlägt VS Code vor diese zu installieren, dem sollte zugestimmt werden.
 2. `npm install`: Installiert die verwendeten Bibliotheken und zwar in der gleichen Version wie sie bisher genutzt wurden (führt kein Upgrade durch, auch wenn inzwischen neuere Versionen verfügbar sind).
 3. `npx prisma db generate`: Generiert den Code um auf die Datenbank über den ORM zugreifen zu können.
