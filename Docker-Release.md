@@ -14,4 +14,4 @@ Sollte die Build-Pipeline nicht mehr zur Verfügung stehen, könnten Release auf
 * Verwendung von GitHub Actions: Hier hat das SSE keine bisherigen Erfahrungen (da Jenkins bereits vorher eingeführt wurde).
 * Manuelle Erzeugung eines Releases
 
-Im Folgenden werden die notwendigen Schritte für die manuelle Erzeugung eines Releases erleutert:
+Im Folgenden werden die notwendigen Schritte für die manuelle Erzeugung eines Docker Images erläutert:
